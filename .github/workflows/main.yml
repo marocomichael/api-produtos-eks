@@ -25,22 +25,22 @@ jobs:
       - name: Push imagem
         run: docker push michaelmrc/api-produtos-eks:v${{ github.run_number }}
 
-      - name: Configurar kubeconfig
-        run: |
-          mkdir -p $HOME/.kube
-          echo "${{ secrets.KUBE_CONFIG_DATA }}" | base64 -d > $HOME/.kube/config
-          chmod 600 $HOME/.kube/config
+      # - name: Configurar kubeconfig
+      #   run: |
+      #     mkdir -p $HOME/.kube
+      #     echo "${{ secrets.KUBE_CONFIG_DATA }}" | base64 -d > $HOME/.kube/config
+      #     chmod 600 $HOME/.kube/config
 
-      - name: Testar conexão com cluster
-        run: kubectl cluster-info
+      # - name: Testar conexão com cluster
+      #   run: kubectl cluster-info
 
-      - name: Listar nodes
-        run: kubectl get nodes
+      # - name: Listar nodes
+      #   run: kubectl get nodes
 
-      - name: Atualizar deployment
-        run: |
-          kubectl set image deployment/api-produtos api-produtos=michaelmrc/api-produtos-eks:v${{ github.run_number }}
+      # - name: Atualizar deployment
+      #   run: |
+      #     kubectl set image deployment/api-produtos api-produtos=michaelmrc/api-produtos-eks:v${{ github.run_number }}
 
-      - name: Verificar rollout
-        run: |
-          kubectl rollout status deployment/api-produtos
+      # - name: Verificar rollout
+      #   run: |
+      #     kubectl rollout status deployment/api-produtos
